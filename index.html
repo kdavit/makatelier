@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Makatelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600&family=DM+Sans:wght@300;400;500&family=Noto+Serif+Georgian:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ── NAV ───────────────────────────────────── -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand">
+        <span data-lang="en">Makatelier</span>
+        <span data-lang="ka">მაკატელიე</span>
+      </a>
+      <div class="nav-links">
+        <a href="#gallery" data-lang="en">Gallery</a>
+        <a href="#gallery" data-lang="ka">გალერეა</a>
+        <a href="#about" data-lang="en">About</a>
+        <a href="#about" data-lang="ka">ჩემს შესახებ</a>
+        <a href="#contact" data-lang="en">Contact</a>
+        <a href="#contact" data-lang="ka">კონტაქტი</a>
+        <button class="lang-btn" onclick="toggleLang()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20" />
+          </svg>
+          <span id="langLabel">ქართ</span>
+        </button>
+      </div>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── MOBILE MENU ───────────────────────────── -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#gallery" onclick="closeMenu()" data-lang="en">Gallery</a>
+    <a href="#gallery" onclick="closeMenu()" data-lang="ka">გალერეა</a>
+    <a href="#about" onclick="closeMenu()" data-lang="en">About</a>
+    <a href="#about" onclick="closeMenu()" data-lang="ka">ჩემს შესახებ</a>
+    <a href="#contact" onclick="closeMenu()" data-lang="en">Contact</a>
+    <a href="#contact" onclick="closeMenu()" data-lang="ka">კონტაქტი</a>
+  </div>
+
+  <!-- ── HERO ──────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-bg">
+      <img src="images/hero.png" alt="Embroidery art" />
+    </div>
+    <div class="hero-content">
+      <h1 data-lang="en">Where Thread<br>Becomes Art</h1>
+      <h1 data-lang="ka">სადაც ძაფი<br>ხდება ხელოვნება</h1>
+      <p data-lang="en">Handcrafted embroidery pieces that tell stories through texture and colour</p>
+      <p data-lang="ka">ხელნაკეთი ნაქარგები ნამუშევრები, რომლებიც ამბებს ყვებიან ტექსტურისა და ფერის მეშვეობით</p>
+      <a href="#gallery" class="btn-primary" id="heroCta">See My Work</a>
+    </div>
+    <div class="hero-fade"></div>
+  </section>
+
+  <!-- ── GALLERY ───────────────────────────────── -->
+  <section id="gallery">
+    <div class="section-header">
+      <h2 data-lang="en">Gallery</h2>
+      <h2 data-lang="ka">გალერეა</h2>
+      <p data-lang="en">A collection of handcrafted embroidery pieces</p>
+      <p data-lang="ka">ხელნაკეთი ნაქარგები ნამუშევრების კოლექცია</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+
+  <!-- ── LIGHTBOX ──────────────────────────────── -->
+  <div class="lightbox-overlay" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-modal">
+      <button class="lightbox-close" onclick="closeLightboxBtn()">&#x2715;</button>
+      <div class="lightbox-body">
+        <div class="lb-images">
+          <div class="lb-main-img">
+            <img id="lbMainImg" src="" alt="" />
+            <button class="lb-nav lb-prev" onclick="lbPrev()">&#8249;</button>
+            <button class="lb-nav lb-next" onclick="lbNext()">&#8250;</button>
+          </div>
+          <div class="lb-thumbs" id="lbThumbs"></div>
+        </div>
+        <div class="lb-details">
+          <h2 id="lbTitle"></h2>
+          <div class="lb-meta">
+            <div class="lb-meta-item">
+              <label data-lang="en">Dimensions</label>
+              <label data-lang="ka">ზომები</label>
+              <p id="lbDimensions"></p>
+            </div>
+            <div class="lb-meta-item">
+              <label data-lang="en">Materials</label>
+              <label data-lang="ka">მასალები</label>
+              <p id="lbMaterials"></p>
+            </div>
+            <div class="lb-meta-item">
+              <label data-lang="en">Price</label>
+              <label data-lang="ka">ფასი</label>
+              <p class="lb-price" id="lbPrice"></p>
+            </div>
+          </div>
+          <hr class="lb-divider" />
+          <div class="lb-contact">
+            <h3 data-lang="en">Interested in this piece?</h3>
+            <h3 data-lang="ka">გაინტერესებთ ეს ნამუშევარი?</h3>
+            <p data-lang="en">Contact me to purchase or inquire:</p>
+            <p data-lang="ka">დამიკავშირდით შესაძენად ან დეტალებისთვის:</p>
+            <div class="lb-contact-links">
+              <a href="mailto:hello@makatelier.com" class="lb-contact-link">
+                <div class="ic">&#x2709;</div>
+                <span>hello@makatelier.com</span>
+              </a>
+              <a href="tel:+995555123456" class="lb-contact-link">
+                <div class="ic">&#x1F4DE;</div>
+                <span>+995 555 406 812</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ABOUT ──────────────────────────────────── -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="section-header">
+        <h2 data-lang="en">About the Artist</h2>
+        <h2 data-lang="ka">ხელოვანის შესახებ</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-photo">
+          <img src="images/artist.png" alt="Maka - artist portrait" />
+        </div>
+        <div class="about-text">
+          <p data-lang="en">My name is Maka, and I've been exploring the art of embroidery for over a decade. What
+            started as a childhood fascination with my grandmother's needlework has blossomed into a deep passion for
+            creating contemporary textile art.</p>
+          <p data-lang="ka">მე ვარ მაკა და ნაქარგობის ხელოვნებას ათწლეულზე მეტია ვსწავლობ. ის, რაც ბებიაჩემის
+            ნამუშევრებით ბავშვობის მოხიბვლამ დაიწყო, გადაიქცა თანამედროვე ქსოვილის ხელოვნების ღრმა გატაცებად.</p>
+        </div>
+      </div>
+      <div class="about-card">
+        <h3 data-lang="en">The Craft</h3>
+        <h3 data-lang="ka">ხელობა</h3>
+        <p data-lang="en">Each piece is meticulously hand-stitched using traditional embroidery techniques combined with
+          modern design sensibilities. I work primarily with cotton and silk threads on natural linen, creating pieces
+          that celebrate both the simplicity and complexity of thread work.</p>
+        <p data-lang="ka">თითოეული ნამუშევარი საგულდაგულოდ არის ხელით შეკერილი, ტრადიციული ნაქარგობის ტექნიკისა და
+          თანამედროვე დიზაინის შერწყმით. ძირითადად ბამბისა და აბრეშუმის ძაფებს ვიყენებ ბუნებრივ სელზე.</p>
+        <p data-lang="en">My work explores themes of nature, memory, and the quiet beauty found in everyday moments. I'm
+          drawn to organic forms, botanical details, and the way light plays across textured surfaces.</p>
+        <p data-lang="ka">ჩემი ნამუშევრები იკვლევს ბუნების, მეხსიერებისა და ყოველდღიურ მომენტებში ნაპოვნი მშვიდი
+          სილამაზის თემებს. მე მიზიდავს ორგანული ფორმები და ბოტანიკური დეტალები.</p>
+        <div class="dots">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ────────────────────────────────── -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="section-header">
+        <h2 data-lang="en">Get in Touch</h2>
+        <h2 data-lang="ka">დაუკავშირდით</h2>
+      </div>
+      <p class="contact-sub" data-lang="en">Want to order a piece or just say hello? I'd love to hear from you!</p>
+      <p class="contact-sub" data-lang="ka">გსურთ შეუკვეთოთ ნამუშევარი ან უბრალოდ მოგესალმოთ? მიხარია რომ
+        დამიკავშირდებით!</p>
+      <div class="contact-cards">
+        <a href="mailto:hello@makatelier.com" class="contact-card">
+          <div class="contact-card-icon">&#x2709;</div>
+          <div>
+            <label data-lang="en">Email</label>
+            <label data-lang="ka">ელფოსტა</label>
+            <p>hello@makatelier.com</p>
+          </div>
+        </a>
+        <a href="tel:+995555123456" class="contact-card">
+          <div class="contact-card-icon">&#x1F4DE;</div>
+          <div>
+            <label data-lang="en">Phone</label>
+            <label data-lang="ka">ტელეფონი</label>
+            <p>+995 555 406 812</p>
+          </div>
+        </a>
+      </div>
+      <div class="contact-social">
+        <p data-lang="en">Follow my work</p>
+        <p data-lang="ka">გამოიწერეთ ჩემი სამუშაო</p>
+        <a href="https://instagram.com/makatelier" target="_blank" class="ig-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="5" />
+            <circle cx="12" cy="12" r="5" />
+            <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none" />
+          </svg>
+          @makatelier
+        </a>
+      </div>
+      <div class="footer">
+        <p data-lang="en">&#169; 2026 Makatelier. All rights reserved.</p>
+        <p data-lang="ka">&#169; 2026 მაკატელიე. ყველა უფლება დაცულია.</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="main.js"></script>
+</body>
+
+</html>
