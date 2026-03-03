@@ -81,7 +81,7 @@ const pieces = [
 /* ═══════════════════════════════════════════════
    LANGUAGE
 ═══════════════════════════════════════════════ */
-let lang = 'en';
+let lang = 'ka';
 
 function toggleLang() {
   lang = lang === 'en' ? 'ka' : 'en';
@@ -108,6 +108,10 @@ function closeMenu() {
    GALLERY — build cards from data
 ═══════════════════════════════════════════════ */
 document.addEventListener('DOMContentLoaded', () => {
+  document.body.classList.add('ka');
+  document.getElementById('langLabel').textContent = 'ENG';
+  document.getElementById('heroCta').textContent = 'ნახეთ ნამუშევრები';
+
   const grid = document.getElementById('galleryGrid');
 
   pieces.forEach(p => {
